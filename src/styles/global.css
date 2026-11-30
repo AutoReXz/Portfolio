@@ -215,9 +215,38 @@ img { display: block; max-width: 100%; }
   :root .menu-toggle .close-icon { display: none; }
   .menu-toggle[aria-expanded="true"] .menu-icon { display: none; }
   .menu-toggle[aria-expanded="true"] .close-icon { display: block; }
-  .hero { min-height: auto; padding: 56px 0 64px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-  .hero-photo { width: 220px; }
+  .hero { min-height: auto; padding: 32px 0 40px; }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 23vw, 140px);
+    grid-template-areas:
+      "availability availability"
+      "name portrait"
+      "headline headline"
+      "description description"
+      "actions actions";
+    gap: 14px 16px;
+  }
+  .hero-copy { display: contents; }
+  .hero .availability { grid-area: availability; }
+  .hero .availability-dot { flex-shrink: 0; }
+  .hero h1 {
+    grid-area: name;
+    margin: 0;
+    font-size: clamp(30px, 10vw, 60px);
+    letter-spacing: -.05em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .hero-photo {
+    grid-area: portrait;
+    width: 100%;
+    border-radius: 10px;
+  }
+  .hero h2 { grid-area: headline; margin: 4px 0 0; }
+  .hero-description { grid-area: description; margin: 0; font-size: 16px; }
+  .hero-description-extra { display: none; }
+  .hero .hero-actions { grid-area: actions; gap: 8px; margin: 4px 0 0; }
+  .hero .hero-actions .button { padding-inline: 10px; gap: 6px; font-size: 13px; }
   .project-grid, .archive-grid .project-grid { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; gap: 24px; }
   .timeline-item { grid-template-columns: 1fr; gap: 8px; }
@@ -234,16 +263,18 @@ img { display: block; max-width: 100%; }
 @media (max-width: 560px) {
   .header-inner { height: 64px; }
   .section { padding: 64px 0; }
-  .hero h1 { font-size: 48px; }
-  .hero h2 { font-size: 27px; }
-  .hero-description { font-size: 16px; }
-  .hero-photo { width: 180px; }
+  .hero h2 { font-size: clamp(22px, 6vw, 29px); }
+  .hero + #projects { padding-top: 44px; }
   .section-heading { align-items: flex-start; flex-direction: column; }
   .skills-grid { grid-template-columns: 1fr; }
   .case-meta { grid-template-columns: 1fr; }
   .case-meta div + div { border-left: 0; border-top: 1px solid var(--border); padding-left: 0; }
   .architecture-flow { grid-template-columns: 1fr 1fr; }
   .cert-item { gap: 8px 12px; }
+}
+
+@media (max-width: 360px) {
+  .hero .hero-actions .button:not(.button-primary) svg { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -68,12 +68,12 @@ function certificateHref(file: string | null, url: string | null) {
 <BaseLayout>
   <section class="hero">
     <div class="container hero-grid">
-      <div>
+      <div class="hero-copy">
         <div class="eyebrow availability"><span class="availability-dot"></span> Open to internships &amp; entry-level roles</div>
         <h1>{site.name}</h1>
         <h2>Building practical solutions through AI, data, and software.</h2>
         <p class="hero-description">
-          An Informatics graduate with hands-on experience in machine learning, data processing, AI-powered applications, and system integration. Interested in turning technical knowledge into practical solutions for real-world problems.
+          An Informatics graduate with hands-on experience in machine learning, data processing, AI-powered applications, and system integration.<span class="hero-description-extra"> Interested in turning technical knowledge into practical solutions for real-world problems.</span>
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="/projects">View Projects <ArrowRight size={16} /></a>
@@ -81,9 +81,10 @@ function certificateHref(file: string | null, url: string | null) {
           <a class="button" href={site.github} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> GitHub</a>
         </div>
       </div>
-      <div class="hero-photo">
-        <img src="/assets/personal/Foto.jpg" alt="Galang Rakha Ahnanta" width="800" height="1000" />
-      </div>
+      <picture class="hero-photo">
+        <source media="(max-width: 820px)" srcset="/assets/personal/portrait-mobile.webp" type="image/webp" width="320" height="400" />
+        <img src="/assets/personal/Foto.jpg" alt="Galang Rakha Ahnanta" width="3324" height="4986" />
+      </picture>
     </div>
   </section>
 
