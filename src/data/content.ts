@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { site, projects, skills, experience } from './site';
+import { bikeRentalProject, site, projects, skills, experience } from './site';
 import { localCertificationCategories } from './local-certifications';
 import { getSupabaseClient } from '../lib/supabase';
 
@@ -154,13 +154,21 @@ export function getPortfolioContent() {
 }
 
 async function loadPortfolioContent() {
+  const bundledBikeRental = {
+    ...bikeRentalProject,
+    description: null,
+    images: [{ src: bikeRentalProject.image, alt: bikeRentalProject.alt }],
+  };
   const fallback = {
     site,
-    projects: projects.map((project) => ({
-      ...project,
-      description: null,
-      images: [{ src: project.image, alt: project.alt }],
-    })),
+    projects: [
+      ...projects.map((project) => ({
+        ...project,
+        description: null,
+        images: [{ src: project.image, alt: project.alt }],
+      })),
+      bundledBikeRental,
+    ],
     skills,
     experience,
     certifications: groupedCertifications([...localCertifications()].flatMap(([category, items]) =>
@@ -251,6 +259,29 @@ async function loadPortfolioContent() {
       };
     });
 
+    const remoteProjects = projectRows.filter(({ slug }) => slug !== bikeRentalProject.slug).map((project) => {
+      const projectImages = publishedImages.filter((image) => image.project_slug === project.slug);
+      const cover = projectImages.find((image) => image.is_cover) ?? projectImages[0];
+      return {
+        slug: project.slug,
+        title: project.title,
+        subtitle: project.subtitle,
+        type: project.project_type,
+        status: project.status,
+        summary: project.summary,
+        description: project.description,
+        image: cover?.image_url,
+        alt: cover?.alt_text ?? project.title,
+        images: projectImages.map(({ image_url, alt_text }) => ({
+          src: image_url,
+          alt: alt_text ?? project.title,
+        })),
+        tags: publishedTechnologies
+          .filter(({ project_slug }) => project_slug === project.slug)
+          .map(({ technology }) => technology),
+      };
+    });
+
     return {
       site: {
         name: profile.full_name,
@@ -262,28 +293,7 @@ async function loadPortfolioContent() {
         cv: site.cv,
         description: profile.description,
       },
-      projects: projectRows.map((project) => {
-        const projectImages = publishedImages.filter((image) => image.project_slug === project.slug);
-        const cover = projectImages.find((image) => image.is_cover) ?? projectImages[0];
-        return {
-          slug: project.slug,
-          title: project.title,
-          subtitle: project.subtitle,
-          type: project.project_type,
-          status: project.status,
-          summary: project.summary,
-          description: project.description,
-          image: cover?.image_url,
-          alt: cover?.alt_text ?? project.title,
-          images: projectImages.map(({ image_url, alt_text }) => ({
-            src: image_url,
-            alt: alt_text ?? project.title,
-          })),
-          tags: publishedTechnologies
-            .filter(({ project_slug }) => project_slug === project.slug)
-            .map(({ technology }) => technology),
-        };
-      }),
+      projects: [...remoteProjects, bundledBikeRental],
       skills: skillRows.reduce<{ title: string; items: string[] }[]>((groups, skill) => {
         let group = groups.find(({ title }) => title === skill.category);
         if (!group) {

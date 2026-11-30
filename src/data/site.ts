@@ -20,6 +20,37 @@ export const projectCardImageOverrides: Record<
     width: 1448,
     height: 1086,
   },
+  'bike-rental': {
+    src: '/assets/projects/bike-rental/hourly-patterns.webp',
+    alt: 'Dashboard chart comparing hourly bike rentals on working days and weekends or holidays',
+    width: 1120,
+    height: 700,
+  },
+};
+
+const bikeRentalRepository = 'https://github.com/AutoReXz/Analisis-data-dengan-python';
+
+export const bikeRentalProject = {
+  slug: 'bike-rental',
+  title: 'Bike Rental Analysis Dashboard',
+  subtitle: 'An interactive analysis of when people rented bikes in Washington, DC, and how those patterns varied by season and weather.',
+  type: 'Data Analysis Coursework',
+  status: 'Live dashboard',
+  summary:
+    'Analyzed Capital Bikeshare records with Python and built a dashboard for comparing rentals by hour, day type, season, and weather.',
+  image: projectCardImageOverrides['bike-rental'].src,
+  alt: projectCardImageOverrides['bike-rental'].alt,
+  tags: ['Python', 'pandas', 'Plotly', 'Streamlit'],
+  repositoryUrl: bikeRentalRepository,
+  notebookUrl: `${bikeRentalRepository}/blob/main/Proyek_Analisis_Data.ipynb`,
+  dashboardUrl: 'https://bike-sharing-dataset-galang-rakha.streamlit.app/',
+  datasetUrl: 'https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset',
+  screenshot: {
+    src: '/assets/projects/bike-rental/dashboard.webp',
+    alt: 'Capital Bikeshare dashboard with year and season filters, four rental metrics, and an hourly comparison chart',
+    width: 1184,
+    height: 1247,
+  },
 };
 
 export const projects = [

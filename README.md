@@ -32,6 +32,8 @@ Update rows using the Supabase Dashboard. Only rows with `is_published = true` a
 
 Content is fetched at build time, not per visitor. After editing published content, trigger a new Vercel deployment (for example, open **Deployments** and choose **Redeploy** on the latest deployment) to publish the changes. No Supabase webhook or server-side API is configured.
 
+The Bike Rental project card is bundled in `src/data/site.ts`, with its case study in `src/pages/projects/bike-rental.astro`. It appears alongside the published Supabase projects on every build. Edit those files to update the card or case study.
+
 ## Vercel deployment
 
 1. Import this repository into Vercel and set the project options:

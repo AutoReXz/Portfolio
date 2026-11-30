@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPortfolioContent } from '../../data/content';
+import { bikeRentalProject } from '../../data/site';
 
 export async function getStaticPaths() {
-  const existingCaseStudies = new Set(['hoptima', 'ta-guide-ai']);
+  const existingCaseStudies = new Set(['hoptima', 'ta-guide-ai', bikeRentalProject.slug]);
   const { projects } = await getPortfolioContent();
   return projects
     .filter((project) => !existingCaseStudies.has(project.slug))

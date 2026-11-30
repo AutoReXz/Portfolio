@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ArrowLeft, ExternalLink } from '@lucide/astro';
+import { bikeRentalProject as project } from '../../data/site';
+---
+
+<BaseLayout title={`${project.title} — Galang Rakha Ahnanta`} description={project.summary}>
+  <section class="case-hero">
+    <div class="container">
+      <a class="text-link case-back" href="/projects"><ArrowLeft size={14} aria-hidden="true" /> All projects</a>
+      <div class="eyebrow">{project.type}</div>
+      <h1>{project.title}</h1>
+      <p class="case-subtitle">{project.subtitle}</p>
+      <div class="hero-actions case-actions">
+        <a class="button button-primary" href={project.dashboardUrl} target="_blank" rel="noopener noreferrer">
+          <ExternalLink size={16} aria-hidden="true" /> Open live dashboard
+        </a>
+        <a class="button" href={project.notebookUrl} target="_blank" rel="noopener noreferrer">View analysis notebook</a>
+      </div>
+      <div class="case-meta">
+        <div><strong>My role</strong><span>Exploratory analysis and dashboard development</span></div>
+        <div><strong>Dataset</strong><span>Capital Bikeshare &middot; 2011–2012</span></div>
+        <div><strong>Tools</strong><span>{project.tags.join(' · ')}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container case-layout">
+    <nav class="toc" aria-label="Case study sections">
+      <a href="#finding">Key finding</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#approach">Approach</a>
+    </nav>
+
+    <article class="case-content">
+      <section id="finding">
+        <h2>Peak demand shifted earlier on weekends and holidays</h2>
+        <p>I grouped the 2011 hourly records by day type to find the busiest hour in each group.</p>
+        <dl class="peak-grid">
+          <div>
+            <dt>Working days</dt>
+            <dd><strong>5 p.m.</strong><span>About 395 rentals on average</span></dd>
+          </div>
+          <div>
+            <dt>Weekends and holidays</dt>
+            <dd><strong>1 p.m.</strong><span>About 286 rentals on average</span></dd>
+          </div>
+        </dl>
+        <p class="finding-note">Each figure is the rounded average for that hour across all seasons of 2011.</p>
+      </section>
+
+      <section id="dashboard">
+        <h2>An interactive view of rental patterns</h2>
+        <p>I built a Streamlit dashboard where readers can filter by year and season, then compare hourly demand, monthly trends, and weather conditions. The hourly view separates working days from weekends and holidays so their peaks are easy to compare.</p>
+        <figure class="dashboard-preview">
+          <a href={project.screenshot.src} target="_blank" rel="noopener noreferrer" aria-label="Open full-size dashboard screenshot">
+            <img
+              src={project.screenshot.src}
+              alt={project.screenshot.alt}
+              width={project.screenshot.width}
+              height={project.screenshot.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption class="case-image-caption">The hourly view for 2011, with all seasons selected. Open the image to see it at full size.</figcaption>
+        </figure>
+      </section>
+
+      <section id="approach">
+        <h2>From CSVs to a dashboard</h2>
+        <ol class="analysis-steps">
+          <li><strong>Prepare the data.</strong> I inspected 731 daily records and 17,379 hourly records, parsed the dates, and translated the dataset’s season and day-type codes into labels.</li>
+          <li><strong>Compare like with like.</strong> I used pandas to group hourly rentals by day type and summarize daily counts by month, season, and weather.</li>
+          <li><strong>Make the comparison interactive.</strong> I built Plotly charts with shared year and season filters. I kept the hour slider in the hourly view so it would not change daily totals.</li>
+        </ol>
+        <p>These are descriptive comparisons for one bike-sharing system in 2011–2012. The weather charts show associations in the recorded data.</p>
+        <div class="source-links">
+          <a class="text-link" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">View project repository <ExternalLink size={14} aria-hidden="true" /></a>
+          <a class="text-link" href={project.datasetUrl} target="_blank" rel="noopener noreferrer">UCI Bike Sharing Dataset <ExternalLink size={14} aria-hidden="true" /></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .case-back {
+    margin-bottom: 18px;
+  }
+
+  .case-subtitle {
+    max-width: 760px;
+  }
+
+  .case-actions {
+    margin: 0 0 28px;
+  }
+
+  .peak-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 10px;
+  }
+
+  .peak-grid > div {
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-subtle);
+  }
+
+  .peak-grid dt {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .peak-grid dd {
+    margin: 2px 0 0;
+  }
+
+  .peak-grid strong {
+    display: block;
+    color: var(--accent);
+    font-size: clamp(24px, 4vw, 36px);
+    letter-spacing: -.045em;
+  }
+
+  .peak-grid span {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .finding-note {
+    font-size: 13px;
+  }
+
+  .dashboard-preview {
+    margin: 20px 0 0;
+  }
+
+  .dashboard-preview a {
+    display: block;
+  }
+
+  .dashboard-preview img {
+    height: auto;
+    margin: 0;
+  }
+
+  .dashboard-preview figcaption {
+    margin: 8px 0 0;
+  }
+
+  .analysis-steps {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding-left: 24px;
+    list-style: decimal;
+  }
+
+  .analysis-steps strong {
+    color: var(--text);
+  }
+
+  .source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  @media (max-width: 560px) {
+    .case-hero {
+      padding-top: 40px;
+    }
+
+    .case-layout {
+      padding-top: 32px;
+    }
+
+    .peak-grid > div {
+      padding: 12px;
+    }
+  }
+</style>

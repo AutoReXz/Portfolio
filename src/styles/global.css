@@ -164,6 +164,9 @@ img { display: block; max-width: 100%; }
 .page-hero p { max-width: 680px; color: var(--muted); font-size: 18px; }
 .archive-grid { padding: 44px 0 88px; }
 .archive-grid .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1060px) {
+  .project-grid:has(> .project-card:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .cert-archive { padding: 44px 0 88px; }
 .cert-category { margin-bottom: 44px; }
 .cert-category h2 { font-size: 24px; margin: 0 0 14px; letter-spacing: -.025em; }
