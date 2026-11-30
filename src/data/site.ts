@@ -5,8 +5,21 @@ export const site = {
   email: 'galangrakha1@gmail.com',
   linkedin: 'https://www.linkedin.com/in/galang-rakha',
   github: 'https://github.com/AutoReXz',
+  cv: '/assets/cv/CV-Galang-Rakha-Ahnanta.pdf',
   description:
     'Informatics graduate portfolio of Galang Rakha Ahnanta, with work in AI, data, machine learning, and software integration.',
+};
+
+export const projectCardImageOverrides: Record<
+  string,
+  { src: string; alt: string; width: number; height: number }
+> = {
+  hoptima: {
+    src: '/assets/projects/hoptima/home.png',
+    alt: 'HOPTIMA home, AI-assisted search, and property detail application screens',
+    width: 1448,
+    height: 1086,
+  },
 };
 
 export const projects = [
@@ -30,8 +43,8 @@ export const projects = [
     status: '2024 · Team of 7',
     summary:
       'A property recommendation application for Yogyakarta that uses preferences and property attributes to surface relevant property options.',
-    image: '/assets/projects/hoptima/semuanya-HOPTIMA.png',
-    alt: 'HOPTIMA property recommendation application screens',
+    image: projectCardImageOverrides.hoptima.src,
+    alt: projectCardImageOverrides.hoptima.alt,
     tags: ['Python', 'TensorFlow', 'Data preprocessing', 'Recommendation systems'],
   },
 ];

@@ -169,7 +169,7 @@ async function loadPortfolioContent() {
     featuredCertifications: [...localCertifications().values()]
       .flat()
       .filter((certification) => certification.featured)
-      .map(({ title, issuer }) => ({ title, issuer })),
+      .map(({ title, issuer, file, url }) => ({ title, issuer, file, url })),
   };
 
   try {
@@ -236,14 +236,20 @@ async function loadPortfolioContent() {
       activeProjectSlugs.has(project_slug),
     );
     const profile = profiles[0];
-    const remoteCertifications = certificationRows.map((row) => ({
-      category: row.category,
-      title: row.title,
-      issuer: row.issuer,
-      file: row.file_path,
-      url: row.credential_url,
-      featured: row.is_featured,
-    }));
+    const localCertificationsByTitle = new Map(
+      [...localCertifications().values()].flat().map((certification) => [certification.title, certification]),
+    );
+    const remoteCertifications = certificationRows.map((row) => {
+      const localCertification = localCertificationsByTitle.get(row.title);
+      return {
+        category: row.category,
+        title: row.title,
+        issuer: row.issuer,
+        file: row.file_path ?? localCertification?.file ?? null,
+        url: row.credential_url ?? localCertification?.url ?? null,
+        featured: row.is_featured,
+      };
+    });
 
     return {
       site: {
@@ -253,6 +259,7 @@ async function loadPortfolioContent() {
         email: profile.email,
         linkedin: profile.linkedin_url,
         github: profile.github_url,
+        cv: site.cv,
         description: profile.description,
       },
       projects: projectRows.map((project) => {
@@ -307,7 +314,7 @@ async function loadPortfolioContent() {
       certifications: groupedCertifications(remoteCertifications),
       featuredCertifications: remoteCertifications
         .filter((certification) => certification.featured)
-        .map(({ title, issuer }) => ({ title, issuer })),
+        .map(({ title, issuer, file, url }) => ({ title, issuer, file, url })),
     };
   } catch (error) {
     console.warn(

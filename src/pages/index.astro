@@ -1,9 +1,69 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPortfolioContent } from '../data/content';
-import { ArrowRight, ExternalLink, Mail } from '@lucide/astro';
+import { projectCardImageOverrides } from '../data/site';
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  BrainCircuit,
+  ChartNoAxesCombined,
+  Database,
+  ExternalLink,
+  FileSearch,
+  ListFilter,
+  Mail,
+  Network,
+  Search,
+  Webhook,
+} from '@lucide/astro';
 
 const { site, projects, skills, experience, featuredCertifications } = await getPortfolioContent();
+
+const skillLogos: Record<string, string> = {
+  Python: 'https://cdn.simpleicons.org/python/3776AB',
+  TensorFlow: 'https://cdn.simpleicons.org/tensorflow/FF6F00',
+  LangChain: 'https://cdn.simpleicons.org/langchain',
+  FastAPI: 'https://cdn.simpleicons.org/fastapi/009688',
+  n8n: 'https://cdn.simpleicons.org/n8n',
+  'WhatsApp Cloud API': 'https://cdn.simpleicons.org/whatsapp/25D366',
+  Git: 'https://cdn.simpleicons.org/git/F03C2E',
+  GitHub: 'https://cdn.simpleicons.org/github/181717',
+  Docker: 'https://cdn.simpleicons.org/docker/2496ED',
+  ChromaDB: 'https://www.trychroma.com/img/favicon.ico',
+  Streamlit: 'https://cdn.simpleicons.org/streamlit/FF4B4B',
+  Caddy: 'https://cdn.simpleicons.org/caddy/1F88C0',
+  'Cloudflare Tunnel': 'https://cdn.simpleicons.org/cloudflare/F38020',
+};
+
+const neutralSkillIcons = {
+  'Machine Learning': BrainCircuit,
+  'Retrieval-Augmented Generation': FileSearch,
+  Embeddings: Network,
+  'Hybrid retrieval': Search,
+  'REST APIs': ArrowLeftRight,
+  Webhooks: Webhook,
+  SQL: Database,
+  'Data preprocessing': ListFilter,
+  'Data analysis': ChartNoAxesCombined,
+};
+
+const skillLabels: Record<string, string> = {
+  'Hybrid retrieval': 'Hybrid Retrieval',
+  'Data preprocessing': 'Data Preprocessing',
+  'Data analysis': 'Data Analysis',
+};
+
+function isNeutralSkillIcon(item: string): item is keyof typeof neutralSkillIcons {
+  return Object.prototype.hasOwnProperty.call(neutralSkillIcons, item);
+}
+
+function certificateHref(file: string | null, url: string | null) {
+  if (url) return url;
+  if (!file) return '/certifications';
+
+  const relativePath = file.replace(/^\/certifications\//, '');
+  return `/certifications/${relativePath.split('/').map(encodeURIComponent).join('/')}`;
+}
 ---
 <BaseLayout>
   <section class="hero">
@@ -17,6 +77,7 @@ const { site, projects, skills, experience, featuredCertifications } = await get
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="/projects">View Projects <ArrowRight size={16} /></a>
+          <a class="button" href={site.cv} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> View CV</a>
           <a class="button" href={site.github} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> GitHub</a>
         </div>
       </div>
@@ -33,9 +94,16 @@ const { site, projects, skills, experience, featuredCertifications } = await get
         <a class="text-link" href="/projects">Project archive <ArrowRight size={14} /></a>
       </div>
       <div class="project-grid">
-        {projects.map((project) => (
+        {projects.map((project) => {
+          const image = projectCardImageOverrides[project.slug] ?? {
+            src: project.image,
+            alt: project.alt,
+            width: 1200,
+            height: 750,
+          };
+          return (
           <a class="project-card" href={`/projects/${project.slug}`}>
-            {project.image && <div class="project-image"><img src={project.image} alt={project.alt} width="1200" height="750" loading="lazy" /></div>}
+            {image.src && <div class:list={['project-image', project.slug === 'ta-guide-ai' && 'project-image-contain']}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" /></div>}
             <div class="project-card-body">
               <div class="eyebrow">{project.type}</div>
               <h3>{project.title}</h3>
@@ -43,7 +111,8 @@ const { site, projects, skills, experience, featuredCertifications } = await get
               <div class="tag-row">{project.tags.slice(0, 5).map((tag) => <span class="tag">{tag}</span>)}</div>
             </div>
           </a>
-        ))}
+          );
+        })}
       </div>
     </div>
   </section>
@@ -58,11 +127,37 @@ const { site, projects, skills, experience, featuredCertifications } = await get
           <p>I am open to internship and entry-level opportunities where I can contribute to practical technical problems and continue developing as an engineer.</p>
         </div>
       </div>
-      <div class="skills-grid" style="margin-top: 44px;">
+      <div class="skills-grid">
         {skills.map((group) => (
           <div class="skill-group">
             <h3>{group.title}</h3>
-            <div class="skill-list">{group.items.map((item) => <span>{item}</span>)}</div>
+            <div class="skill-list">
+              {group.items.map((item) => {
+                const Icon = isNeutralSkillIcon(item) ? neutralSkillIcons[item] : undefined;
+                return (
+                  <span class="skill-badge">
+                    {skillLogos[item] ? (
+                      <img
+                        src={skillLogos[item]}
+                        alt=""
+                        width="18"
+                        height="18"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : Icon ? (
+                      <Icon
+                        class="skill-badge-icon"
+                        size={18}
+                        stroke-width={1.8}
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    <span>{skillLabels[item] ?? item}</span>
+                  </span>
+                );
+              })}
+            </div>
           </div>
         ))}
       </div>
@@ -90,8 +185,16 @@ const { site, projects, skills, experience, featuredCertifications } = await get
         <a class="text-link" href="/certifications">View all <ArrowRight size={14} /></a>
       </div>
       <div class="cert-list">
-        {featuredCertifications.map(({ title, issuer }) => (
-          <div class="cert-item"><strong>{title}</strong><span>{issuer}</span><ArrowRight size={16} /></div>
+        {featuredCertifications.map(({ title, issuer, file, url }) => (
+          <a
+            class="cert-item cert-item-link"
+            href={certificateHref(file, url)}
+            target={(file || url) ? '_blank' : undefined}
+            rel={(file || url) ? 'noopener noreferrer' : undefined}
+            aria-label={`Open ${title} certificate`}
+          >
+            <strong>{title}</strong><span>{issuer}</span><ArrowRight size={16} />
+          </a>
         ))}
       </div>
     </div>

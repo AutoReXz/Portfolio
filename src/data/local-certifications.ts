@@ -6,6 +6,7 @@ export const localCertificationCategories = [
       ['Dev Certification for Machine Learning with TensorFlow', 'dev.cert by dev.id', 'DCML YNVMG3PVMX.pdf'],
       ['DeepLearning.AI TensorFlow Developer Specialization', 'DeepLearning.AI', 'Coursera/Coursera DeepLearning.AI TensorFlow Developer QLQWQX8OJ4GY.pdf'],
       ['Machine Learning Specialization', 'DeepLearning.AI', 'Coursera/Coursera Machine Learning DL528VA8D2GI.pdf'],
+      ['AI Advanced: AI Track elevAIte', 'Digital Talent Scholarship', 'Sertifikat_GALANG RAKHA AHNANTA_AI Advanced AI Track (1).pdf'],
       ['Generative AI for Everyone', 'DeepLearning.AI', 'Coursera/Coursera Generative AI for Everyone 3T7FMM5BCHCT.pdf'],
       ['Advanced Learning Algorithms', 'DeepLearning.AI', 'Coursera/Coursera Advanced Learning Algorithms WAVQOMA1JKY7.pdf'],
       ['Supervised Machine Learning: Regression and Classification', 'DeepLearning.AI', 'Coursera/Coursera Supervised Machine Learning Regression and Classification V4AKJ4U5T3VT.pdf'],
