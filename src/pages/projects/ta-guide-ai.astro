@@ -2,16 +2,16 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ExternalLink } from '@lucide/astro';
 ---
-<BaseLayout title="TA-Guide AI — Case Study" description="A page-referenced RAG assistant for Indonesian university thesis guidance.">
+<BaseLayout title="TA-Guide AI — Case Study" description="An Indonesian-language thesis-guide assistant with hybrid PDF retrieval and page-level references.">
   <section class="case-hero">
     <div class="container">
       <div class="eyebrow">Independent Personal Project · Functional Prototype</div>
       <h1>TA-Guide AI</h1>
-      <p class="case-subtitle">WhatsApp-Integrated Retrieval-Augmented Generation Assistant</p>
+      <p class="case-subtitle">Document-Grounded Question Answering for Thesis Guides</p>
       <div class="case-meta">
         <div><strong>Role</strong><span>Independent implementation</span></div>
-        <div><strong>Stack</strong><span>Python · FastAPI · RAG · n8n</span></div>
-        <div><strong>Source</strong><span>Page-level institutional PDF</span></div>
+        <div><strong>Stack</strong><span>Python · FastAPI · Streamlit · ChromaDB</span></div>
+        <div><strong>Source</strong><span>User-supplied thesis guide PDF</span></div>
       </div>
     </div>
   </section>
@@ -30,9 +30,7 @@ import { ExternalLink } from '@lucide/astro';
       <section id="overview">
         <h2>Project overview</h2>
         <p class="case-prose">University students preparing or undergoing Tugas Akhir need to navigate lengthy institutional guidelines covering procedures, schedules, document formats, seminar and sidang requirements, and writing rules. The relevant requirements may be distributed across a large PDF.</p>
-        <p class="case-prose">TA-Guide AI is a document-grounded assistant that retrieves passages from the project’s thesis guidance PDF, asks Gemini to generate an Indonesian answer from that context, and returns page-level references. It provides a Streamlit interface and an n8n WhatsApp workflow.</p>
-        <h3>Solution</h3>
-        <p class="case-prose">The system uses local embeddings and persistent ChromaDB storage for retrieval, hybrid semantic and BM25 ranking, FastAPI for answer requests, and n8n for WhatsApp orchestration. Gemini is responsible for answer generation; it is not used as a source of institutional facts outside the retrieved context.</p>
+        <p class="case-prose">TA-Guide AI retrieves passages from a thesis guide supplied by the user, asks Gemini to generate an Indonesian answer from those passages, and returns page-level references. Streamlit presents the answer and evidence, and an optional n8n workflow connects the same FastAPI endpoint to WhatsApp.</p>
         <h3>Target users</h3>
         <p>Students preparing or undertaking Tugas Akhir are the primary users. Academic administration and supervisors may also use it as a supplementary question-answering tool.</p>
       </section>
@@ -63,7 +61,7 @@ import { ExternalLink } from '@lucide/astro';
       </section>
       <section id="ingestion">
         <h2>Document ingestion pipeline</h2>
-        <p class="case-prose">The ingestion entry point finds the single project-root PDF and converts each page to Markdown. It recognizes heading hierarchy, removes table-of-contents pages and short page footers, and creates heading-aware chunks of about 1600 characters with 180-character overlap.</p>
+        <p class="case-prose">The ingestion script finds one readable PDF in <code>knowledge_base/</code> and converts each page to Markdown. It recognizes heading hierarchy, removes table-of-contents pages and short page footers, and creates heading-aware chunks of up to 1,600 characters with a target overlap of 180 characters.</p>
         <p class="case-prose">Each chunk retains the source filename, page number, section title, and section hierarchy. Deterministic document IDs allow the persistent collection to be rebuilt while avoiding ambiguous duplicate content.</p>
         <figure class="case-figure workflow-figure">
           <img src="/assets/projects/ta-guide-ai/n8n-workflow.png" alt="Full n8n workflow showing WhatsApp message intake, RAG processing, response delivery, and exception handling" width="1863" height="1033" loading="lazy" />
@@ -99,7 +97,7 @@ import { ExternalLink } from '@lucide/astro';
       </section>
       <section id="testing">
         <h2>Testing and engineering decisions</h2>
-        <p class="case-prose">The repository includes unit coverage for PDF extraction, retrieval and answer formatting, and FastAPI endpoints. One hybrid-search test was documented as failing during local verification. The historical local suite result was 13 passing tests out of 14, but this is not presented as a permanent quality or production-readiness guarantee.</p>
+        <p class="case-prose">The repository includes tests for PDF discovery and extraction, hybrid retrieval, source references, and FastAPI responses.</p>
         <p class="case-prose">The implementation separates ingestion, retrieval, answer generation, API transport, and workflow orchestration. This keeps the knowledge index and RAG logic independently maintainable, while FastAPI provides a stable interface for both Streamlit and n8n.</p>
         <h3>Trade-offs</h3>
         <p class="case-prose">Local embeddings and ChromaDB avoid sending document contents to a vector service, while external Gemini is used only for answer generation. The fixed PDF scope makes the prototype easier to operate but does not provide multi-knowledge-base or tenant support. n8n and cloud tunnels are practical for self-hosted development but require explicit credential and access configuration.</p>
@@ -246,4 +244,3 @@ import { ExternalLink } from '@lucide/astro';
     }
   }
 </style>
-  

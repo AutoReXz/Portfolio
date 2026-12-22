@@ -10,10 +10,13 @@ import {
   Database,
   ExternalLink,
   FileSearch,
+  FlaskConical,
   ListFilter,
   Mail,
+  MessagesSquare,
   Network,
   Search,
+  Workflow,
   Webhook,
 } from '@lucide/astro';
 
@@ -37,14 +40,27 @@ const skillLogos: Record<string, string> = {
 
 const neutralSkillIcons = {
   'Machine Learning': BrainCircuit,
+  'LLM Applications': BrainCircuit,
   'Retrieval-Augmented Generation': FileSearch,
+  'Structured Outputs': ListFilter,
+  'BM25 Retrieval': FileSearch,
   Embeddings: Network,
   'Hybrid retrieval': Search,
+  'Hybrid Retrieval': Search,
+  'Conversational Context': MessagesSquare,
   'REST APIs': ArrowLeftRight,
   Webhooks: Webhook,
   SQL: Database,
   'Data preprocessing': ListFilter,
+  'Data Preprocessing': ListFilter,
   'Data analysis': ChartNoAxesCombined,
+  'Exploratory Data Analysis': ChartNoAxesCombined,
+  'Recommendation Systems': Network,
+  'Model Evaluation': FlaskConical,
+  Pydantic: ListFilter,
+  pytest: FlaskConical,
+  'Gemini API': Workflow,
+  Ollama: Workflow,
 };
 
 const skillLabels: Record<string, string> = {
@@ -65,15 +81,18 @@ function certificateHref(file: string | null, url: string | null) {
   return `/certifications/${relativePath.split('/').map(encodeURIComponent).join('/')}`;
 }
 ---
-<BaseLayout>
+<BaseLayout title={`${site.name} — ${site.title.split(' | ', 1)[0]}`}>
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow availability"><span class="availability-dot"></span> Open to internships &amp; entry-level roles</div>
-        <h1>{site.name}</h1>
-        <h2>Building practical solutions through AI, data, and software.</h2>
+        <div class="eyebrow availability"><span class="availability-dot" aria-hidden="true"></span> Open to AI &amp; ML Engineering Opportunities</div>
+        <div class="hero-identity">
+          <h1>{site.name}</h1>
+          <p class="hero-title">{site.title}</p>
+        </div>
+        <h2>Building reliable AI applications with LLMs, retrieval, and machine learning.</h2>
         <p class="hero-description">
-          An Informatics graduate with hands-on experience in machine learning, data processing, AI-powered applications, and system integration.<span class="hero-description-extra"> Interested in turning technical knowledge into practical solutions for real-world problems.</span>
+          I build Python applications that connect models with reliable data and structured workflows, from retrieval-grounded assistants to recommendation systems.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="/projects">View Projects <ArrowRight size={16} /></a>
@@ -104,7 +123,7 @@ function certificateHref(file: string | null, url: string | null) {
           };
           return (
           <a class="project-card" href={`/projects/${project.slug}`}>
-            {image.src && <div class:list={['project-image', project.slug === 'ta-guide-ai' && 'project-image-contain']}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" /></div>}
+            {image.src && <div class:list={['project-image', project.slug === 'ta-guide-ai' && 'project-image-contain', project.slug === 'spareparts-ai' && 'project-image-chat']}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" /></div>}
             <div class="project-card-body">
               <div class="eyebrow">{project.type}</div>
               <h3>{project.title}</h3>
@@ -123,9 +142,9 @@ function certificateHref(file: string | null, url: string | null) {
       <div class="about-grid">
         <div><div class="eyebrow">About</div></div>
         <div class="about-copy">
-          <p>I am an Informatics graduate from Universitas Pembangunan Nasional “Veteran” Yogyakarta, with practical interests in AI, machine learning, data, software development, and system integration.</p>
-          <p>My experience includes building a document-grounded RAG assistant and contributing to HOPTIMA, a Bangkit Academy capstone project. That work has developed my interest in connecting models and data with usable applications, while collaborating across technical disciplines.</p>
-          <p>I am open to internship and entry-level opportunities where I can contribute to practical technical problems and continue developing as an engineer.</p>
+          <p>I’m an AI Engineer and a 2026 Informatics graduate of Universitas Pembangunan Nasional “Veteran” Yogyakarta. I focus on generative AI, especially how LLM applications retrieve evidence, handle ambiguity, and use structured model outputs.</p>
+          <p>In SpareParts AI, I built context-aware catalog lookup, validated intent routing, and a rule-based workflow that runs offline. In TA-Guide AI, I combined semantic and keyword search to answer questions with PDF page references.</p>
+          <p>As part of Bangkit Academy’s 2024 Machine Learning cohort, I helped prepare property data and develop and evaluate HOPTIMA’s recommendation model. I also supported integration with the cloud and mobile teams.</p>
         </div>
       </div>
       <div class="skills-grid">
@@ -205,7 +224,7 @@ function certificateHref(file: string | null, url: string | null) {
     <div class="container">
       <div class="eyebrow">Contact</div>
       <h2>Let’s connect.</h2>
-      <p>Available for internships, entry-level opportunities, and relevant professional collaboration.</p>
+      <p>I’m open to roles in AI engineering, generative AI, LLM applications, and machine learning.</p>
       <div class="contact-links">
         <a class="button button-primary" href={`mailto:${site.email}`}><Mail size={16} /> Email</a>
         <a class="button" href={site.linkedin} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> LinkedIn</a>

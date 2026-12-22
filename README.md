@@ -1,63 +1,62 @@
-# Galang Rakha Ahnanta — Portfolio
+# Galang Rakha Ahnanta — AI Engineering Portfolio
 
-A static, minimalist portfolio built with Astro and TypeScript. Published profile and portfolio content is read from Supabase during the Astro build; the public website is generated as static files and uses bundled content whenever Supabase is unavailable.
+Galang Rakha Ahnanta’s portfolio covers LLM applications, retrieval-grounded assistants, machine learning, and Python development. Astro reads published content from Supabase at build time and generates a static site. Bundled content is used if Supabase is unconfigured, unavailable, or returns invalid data.
 
-[View the live portfolio](https://galangrakha.vercel.app/) · [Read the HOPTIMA case study](https://galangrakha.vercel.app/projects/hoptima)
+[View the live portfolio](https://galangrakha.vercel.app/) · [Explore the SpareParts AI source](https://github.com/AutoReXz/Demo-RAG)
 
 ## Local development
 
-```powershell
-npm install
+Use Node.js 24.x for local development and Vercel.
+
+```sh
+npm ci
 npm run dev
 ```
 
-Copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to the values from the existing Supabase project. These are build-time variables; do not use a service-role or secret key. `.env` is ignored by Git.
+To build with Supabase, copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` using the project's public URL and publishable key. Leave these unset to preview bundled content. `.env` is ignored by Git.
 
-## Supabase setup
+## SpareParts AI and bundled project cards
 
-The SQL is version controlled but is **not** run automatically:
+The [SpareParts AI case study](src/pages/projects/spareparts-ai.astro) is served at `/projects/spareparts-ai`. It documents an independent Indonesian-language support prototype, with lexical retrieval, optional model routing, offline workflows, and fixture-based evaluation.
 
-1. Open the existing **Portofolio** project in the Supabase Dashboard and choose **SQL Editor**.
-2. Open `supabase/migrations/20261125000000_create_portfolio_content.sql`, copy its contents into a new SQL Editor query, and run it.
-3. Open `supabase/seed.sql`, copy its contents into a second query, and run it.
-4. Confirm the seeded rows and published flags in the Table Editor.
+`src/data/site.ts` defines the SpareParts AI and Bike Rental cards. The content loader uses the bundled versions in both content modes and skips Supabase rows with the same slugs. SpareParts AI appears first and Bike Rental appears last. Supabase-managed projects retain their published ordering between the two bundled cards. The dynamic route skips projects with dedicated case studies.
 
-The seed content is based on the existing portfolio and reference documents. Project images and certificate PDFs remain local static assets; their relative paths are stored in Supabase, so these files must be included in the deployment.
+The [five demo captures](public/assets/projects/spareparts-ai/) come from [Demo-RAG’s `docs/assets` at `b6fbcfb`](https://github.com/AutoReXz/Demo-RAG/tree/b6fbcfb/docs/assets). The chat overview is also used as the card cover. The full captures are served locally, with links to their original dimensions from the case study.
 
-The private `reference/` directory is excluded from Git. Only approved website assets under `public/` are tracked for deployment.
+## Supabase setup for a new database
 
-## Content updates
+For an empty database, run the schema and seed in the Supabase SQL Editor.
 
-Update rows using the Supabase Dashboard. Only rows with `is_published = true` are read by the public build. Set a row to unpublished to hide it. Add project technologies and images through their linked tables. Existing case-study pages for HOPTIMA and TA-Guide AI remain locally authored; other published projects get a generated overview page from their stored fields.
+1. Run [`supabase/migrations/20261125000000_create_portfolio_content.sql`](supabase/migrations/20261125000000_create_portfolio_content.sql).
+2. Run [`supabase/seed.sql`](supabase/seed.sql).
+3. Confirm the seeded rows and published flags in the Table Editor.
 
-Content is fetched at build time, not per visitor. After editing published content, trigger a new Vercel deployment (for example, open **Deployments** and choose **Redeploy** on the latest deployment) to publish the changes. No Supabase webhook or server-side API is configured.
+Project images and certificate PDFs remain local static assets. Their relative paths are stored in Supabase, so the assets must be included in the deployment. The private `reference/` directory is excluded from Git.
 
-The Bike Rental project card is bundled in `src/data/site.ts`, with its case study in `src/pages/projects/bike-rental.astro`. It appears alongside the published Supabase projects on every build. Edit those files to update the card or case study.
+## Apply the branding update to the existing Supabase database
+
+1. Open the existing **Portofolio** project in the Supabase Dashboard and select **SQL Editor**.
+2. Run only [`supabase/updates/ai-engineering-portfolio.sql`](supabase/updates/ai-engineering-portfolio.sql). It updates the primary profile title and description, the TA-Guide AI and HOPTIMA card copy, the existing training and education descriptions, and the tracked skill groups. It preserves unrelated rows and existing access policies. The script can be rerun.
+3. Rebuild the site in the intended Vercel environment. Production should use the approved revision after it is merged.
+
+The repository deployment includes the new case study, screenshots, featured card order, revised homepage and About copy, and existing case-study edits. It also includes the new profile and skills when building with bundled data. A build using the existing Supabase rows will keep their profile title and SEO description, project card copy, skills, and background descriptions until the SQL update is applied and the site is rebuilt. SpareParts AI requires no production database insert. The full seed is for new databases.
+
+For later content edits, use the Supabase Dashboard and rebuild. Only published rows are read. Set a Supabase-managed row to unpublished to hide it. Use the linked technology and image tables for new Supabase-managed projects.
 
 ## Vercel deployment
 
-1. Import this repository into Vercel and set the project options:
-   - Framework preset: **Astro**
-   - Root directory: repository root (`.`)
-   - Install command: `npm ci`
-   - Build command: `npm run build`
-   - Output directory: `dist`
-   - Node.js version: **24.x** (Astro requires Node.js 22.23.4 or newer)
-2. In **Project Settings → Environment Variables**, add:
-   - `SUPABASE_URL`
-   - `SUPABASE_PUBLISHABLE_KEY`
-3. Set both variables for the Production and Preview environments (and Development if using Vercel CLI), then trigger a deployment.
+1. Use the **Astro** framework preset with the repository root (`.`), Node.js **24.x**, `npm ci` as the install command, `npm run build` as the build command, and `dist` as the output directory.
+2. In **Project Settings → Environment Variables**, configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for the intended environment. The existing schema grants anonymous read access to published rows only. Use the publishable key for this build.
+3. Review a feature branch preview before merging. When the production revision is approved, deploy it or choose **Redeploy** on the latest approved production deployment to pick up database edits.
 
-The Supabase publishable key is intended for public clients. Row Level Security limits anonymous access to published rows, and anonymous write privileges are revoked. Never configure a service-role key in this website.
-
-The Supabase data is embedded in the generated static pages during the build. After changing published rows in Supabase, redeploy the latest commit in Vercel to rebuild the pages. No webhook or per-request database connection is used.
+The Supabase data is embedded in the static pages during the build. There is no per-request database connection or automatic rebuild webhook.
 
 ## Validation
 
-```powershell
+```sh
 npm run check
 npm run build
 npm run preview
 ```
 
-If Supabase is paused, unreachable, returns no published profile, or returns invalid data, the build logs a warning and uses the bundled local content. The resulting website is static and remains available without a live Supabase connection.
+Review the homepage, `/projects`, and `/projects/spareparts-ai` at desktop and mobile widths. To check each content mode locally, build once with the Supabase environment variables set and once with them unset. Confirm the content source in the build log and verify that SpareParts AI is first and appears exactly once on both listing pages.

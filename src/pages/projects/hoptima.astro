@@ -29,7 +29,12 @@ import { ExternalLink } from '@lucide/astro';
       <section id="overview"><h2>Project overview</h2><p class="case-prose">HOPTIMA is a property recommendation application for Yogyakarta, developed as a seven-member Bangkit Academy capstone. Its mobile experience brings together property discovery, AI-assisted recommendations, and detailed listing information.</p><p class="case-prose">The project combined Machine Learning, Cloud Computing, and Mobile Development. My contribution focused on the machine learning work alongside the wider cross-functional team.</p></section>
       <section id="problem"><h2>Problem statement</h2><p class="case-prose">Property search can involve many listings with varied locations, prices, and features. HOPTIMA was designed to provide a preference-oriented view of properties instead of leaving users to browse individual options without structured recommendation support.</p></section>
       <section id="responsibilities"><h2>My responsibilities</h2><p>As a Machine Learning Team Member, I contributed to:</p><ul><li>Property data cleaning and feature preparation</li><li>Exploratory data analysis</li><li>Recommendation-model development and evaluation</li><li>Coordination with Cloud Computing and Mobile Development teams</li><li>Supporting application integration</li></ul></section>
-      <section id="implementation"><h2>Machine learning implementation</h2><p class="case-prose">The implementation used Python and TensorFlow together with data preprocessing and recommendation techniques. Property attributes and user preferences were prepared and used to generate relevant property recommendations for the application.</p><p>Specific model architectures, dataset sizes, and quantitative performance metrics are not documented in the supplied portfolio sources and are therefore not presented here.</p></section>
+      <section id="implementation">
+        <h2>Machine learning implementation</h2>
+        <p class="case-prose">The ML team prepared text features from listing titles, locations, and descriptions, and explored a separate set of normalized housing attributes and ratios. The team notebook trains TensorFlow/Keras price regressors and compares loss, mean absolute error, and predicted versus actual prices.</p>
+        <p class="case-prose">The standalone Streamlit demo filters a historical catalog by location, price ceiling, and home specifications. It ranks the remaining listings using TF-IDF similarity and the saved text model. The original mobile experience was delivered across the machine learning, cloud, and mobile tracks.</p>
+        <p>The notebook fits the TF-IDF vocabulary before splitting the data, and the numeric experiment includes price-derived inputs. These choices can inflate evaluation results. The repository documents price prediction experiments and has no labeled recommendation relevance benchmark.</p>
+      </section>
       <section id="screens">
         <h2>Application screens</h2>
         <div class="screen-group">
@@ -62,7 +67,10 @@ import { ExternalLink } from '@lucide/astro';
       </section>
       <section id="challenges"><h2>Challenges and collaboration</h2><p class="case-prose">The team had to connect independent data, machine learning, cloud, and mobile work into a coherent application experience. Within that collaboration, the machine learning work had to prepare usable inputs and model outputs that could be consumed by the supporting application teams.</p></section>
       <section id="lessons"><h2>Lessons learned</h2><p class="case-prose">The project reinforced the importance of clear data preparation, shared feature definitions, and practical coordination across disciplines. It also demonstrated that individual model development is only one part of delivering a recommendation application end to end.</p></section>
-      <div class="hero-actions"><a class="button button-primary" href="https://youtu.be/ZExdRTqDkRc" target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> Watch demonstration</a></div>
+      <div class="hero-actions">
+        <a class="button button-primary" href="https://youtu.be/ZExdRTqDkRc" target="_blank" rel="noopener noreferrer"><ExternalLink size={16} aria-hidden="true" /> Watch capstone demonstration</a>
+        <a class="button" href="https://github.com/AutoReXz/Rekomendasi-Properti-JogjaV2" target="_blank" rel="noopener noreferrer">View ML repository</a>
+      </div>
     </article>
   </div>
 </BaseLayout>
