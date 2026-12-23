@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { bikeRentalProject, site, projects, skills, experience } from './site';
+import { bikeRentalProject, sparePartsProject, site, projects, skills, experience } from './site';
 import { localCertificationCategories } from './local-certifications';
 import { getSupabaseClient } from '../lib/supabase';
 
@@ -154,21 +154,17 @@ export function getPortfolioContent() {
 }
 
 async function loadPortfolioContent() {
-  const bundledBikeRental = {
-    ...bikeRentalProject,
+  const withLocalImage = <T extends { image: string; alt: string }>(project: T) => ({
+    ...project,
     description: null,
-    images: [{ src: bikeRentalProject.image, alt: bikeRentalProject.alt }],
-  };
+    images: [{ src: project.image, alt: project.alt }],
+  });
+  const bundledSpareParts = withLocalImage(sparePartsProject);
+  const bundledBikeRental = withLocalImage(bikeRentalProject);
+  const bundledSlugs = new Set([bundledSpareParts.slug, bundledBikeRental.slug]);
   const fallback = {
     site,
-    projects: [
-      ...projects.map((project) => ({
-        ...project,
-        description: null,
-        images: [{ src: project.image, alt: project.alt }],
-      })),
-      bundledBikeRental,
-    ],
+    projects: [bundledSpareParts, ...projects.map(withLocalImage), bundledBikeRental],
     skills,
     experience,
     certifications: groupedCertifications([...localCertifications()].flatMap(([category, items]) =>
@@ -259,7 +255,7 @@ async function loadPortfolioContent() {
       };
     });
 
-    const remoteProjects = projectRows.filter(({ slug }) => slug !== bikeRentalProject.slug).map((project) => {
+    const remoteProjects = projectRows.filter(({ slug }) => !bundledSlugs.has(slug)).map((project) => {
       const projectImages = publishedImages.filter((image) => image.project_slug === project.slug);
       const cover = projectImages.find((image) => image.is_cover) ?? projectImages[0];
       return {
@@ -293,7 +289,7 @@ async function loadPortfolioContent() {
         cv: site.cv,
         description: profile.description,
       },
-      projects: [...remoteProjects, bundledBikeRental],
+      projects: [bundledSpareParts, ...remoteProjects, bundledBikeRental],
       skills: skillRows.reduce<{ title: string; items: string[] }[]>((groups, skill) => {
         let group = groups.find(({ title }) => title === skill.category);
         if (!group) {

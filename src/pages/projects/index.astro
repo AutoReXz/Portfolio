@@ -5,9 +5,9 @@ import { projectCardImageOverrides } from '../../data/site';
 
 const { projects } = await getPortfolioContent();
 ---
-<BaseLayout title="Projects — Galang Rakha Ahnanta" description="A selection of AI, machine learning, data, and software projects by Galang Rakha Ahnanta.">
+<BaseLayout title="Projects — Galang Rakha Ahnanta" description="Explore LLM applications, machine learning, and Python data projects by AI Engineer Galang Rakha Ahnanta.">
   <section class="page-hero">
-    <div class="container"><div class="eyebrow">Project archive</div><h1>Selected work</h1><p>Independent and academic projects focused on turning data and technical systems into practical applications.</p></div>
+    <div class="container"><h1>Project archive</h1><p>Independent and academic work in LLM applications, machine learning, and data analysis.</p></div>
   </section>
   <section class="archive-grid"><div class="container project-grid">
     {projects.map((project) => {
@@ -19,8 +19,8 @@ const { projects } = await getPortfolioContent();
       };
       return (
       <a class="project-card" href={`/projects/${project.slug}`}>
-        {image.src && <div class:list={['project-image', project.slug === 'ta-guide-ai' && 'project-image-contain']}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" /></div>}
-        <div class="project-card-body"><div class="eyebrow">{project.type}</div><h3>{project.title}</h3><p>{project.summary}</p><div class="tag-row">{project.tags.map((tag) => <span class="tag">{tag}</span>)}</div></div>
+        {image.src && <div class:list={['project-image', project.slug === 'ta-guide-ai' && 'project-image-contain', project.slug === 'spareparts-ai' && 'project-image-chat']}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" /></div>}
+        <div class="project-card-body"><div class="eyebrow">{project.type}</div><h2>{project.title}</h2><p>{project.summary}</p><div class="tag-row">{project.tags.slice(0, 5).map((tag) => <span class="tag">{tag}</span>)}</div></div>
       </a>
       );
     })}

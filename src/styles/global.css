@@ -79,6 +79,7 @@ img { display: block; max-width: 100%; }
 .availability { display: inline-flex; align-items: center; gap: 9px; }
 .availability-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 12%, transparent); }
 .hero h1 { margin: 18px 0 8px; font-size: clamp(48px, 8vw, 82px); line-height: .98; letter-spacing: -.065em; max-width: 760px; }
+.hero-title { margin: 0; color: var(--accent); font-size: clamp(14px, 1.7vw, 18px); font-weight: 700; }
 .hero h2 { margin: 22px 0 14px; max-width: 720px; font-size: clamp(24px, 4vw, 40px); line-height: 1.12; letter-spacing: -.035em; }
 .hero-description { max-width: 660px; color: var(--muted); font-size: 18px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -99,14 +100,16 @@ img { display: block; max-width: 100%; }
 .text-link { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--accent); font-size: 14px; font-weight: 700; border-bottom: 1px solid transparent; }
 .text-link:hover { border-color: var(--accent); }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.project-card { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); overflow: hidden; transition: border-color .16s ease, transform .16s ease; }
+.project-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); overflow: hidden; transition: border-color .16s ease, transform .16s ease; }
 .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .project-image { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
 .project-image img { width: 100%; height: 100%; object-fit: cover; }
 .project-image-contain img { object-fit: contain; padding: 8px; }
-.project-card-body { padding: 24px; }
-.project-card h3 { margin: 8px 0 8px; font-size: 24px; letter-spacing: -.025em; }
+.project-image-chat img { object-view-box: inset(85px 65px 260px 330px); object-position: left center; }
+.project-card-body { display: flex; flex: 1; flex-direction: column; padding: 24px; }
+.project-card h2, .project-card h3 { margin: 8px 0 8px; font-size: 24px; letter-spacing: -.025em; }
 .project-card p { color: var(--muted); margin: 0 0 18px; }
+.project-card .tag-row { margin-top: auto; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
 .tag { border: 1px solid var(--border); border-radius: 999px; padding: 4px 9px; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 11px; }
 
@@ -165,7 +168,7 @@ img { display: block; max-width: 100%; }
 .archive-grid { padding: 44px 0 88px; }
 .archive-grid .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 1060px) {
-  .project-grid:has(> .project-card:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-grid:has(> .project-card:nth-child(3)):not(:has(> .project-card:nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .cert-archive { padding: 44px 0 88px; }
 .cert-category { margin-bottom: 44px; }
@@ -229,8 +232,8 @@ img { display: block; max-width: 100%; }
   .hero-copy { display: contents; }
   .hero .availability { grid-area: availability; }
   .hero .availability-dot { flex-shrink: 0; }
+  .hero-identity { grid-area: name; }
   .hero h1 {
-    grid-area: name;
     margin: 0;
     font-size: clamp(30px, 10vw, 60px);
     letter-spacing: -.05em;
@@ -244,7 +247,7 @@ img { display: block; max-width: 100%; }
   }
   .hero h2 { grid-area: headline; margin: 4px 0 0; }
   .hero-description { grid-area: description; margin: 0; font-size: 16px; }
-  .hero-description-extra { display: none; }
+  .hero-title { margin-top: 6px; line-height: 1.35; }
   .hero .hero-actions { grid-area: actions; gap: 8px; margin: 4px 0 0; }
   .hero .hero-actions .button { padding-inline: 10px; gap: 6px; font-size: 13px; }
   .project-grid, .archive-grid .project-grid { grid-template-columns: 1fr; }

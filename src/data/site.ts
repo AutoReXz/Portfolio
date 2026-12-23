@@ -1,19 +1,51 @@
 export const site = {
   name: 'Galang Rakha Ahnanta',
-  title: 'Informatics Graduate',
+  title: 'AI Engineer | Informatics Graduate',
   location: 'Yogyakarta, Indonesia',
   email: 'galangrakha1@gmail.com',
   linkedin: 'https://www.linkedin.com/in/galang-rakha',
   github: 'https://github.com/AutoReXz',
   cv: '/assets/cv/CV-Galang-Rakha-Ahnanta.pdf',
   description:
-    'Informatics graduate portfolio of Galang Rakha Ahnanta, with work in AI, data, machine learning, and software integration.',
+    'Portfolio of Galang Rakha Ahnanta, an AI Engineer and Informatics graduate working on LLM applications, retrieval-grounded AI systems, machine learning, and Python development.',
+};
+
+const sparePartsAssetPath = '/assets/projects/spareparts-ai';
+
+export const sparePartsScreenshots = {
+  overview: {
+    src: `${sparePartsAssetPath}/chat-overview.png`,
+    alt: 'Streamlit chat showing the HTR 855 hydraulic filter with its catalog code, demo price, and dated stock',
+  },
+  context: {
+    src: `${sparePartsAssetPath}/contextual-conversation.png`,
+    alt: 'Two-turn chat where a stock follow-up reuses the hydraulic filter from the previous question',
+  },
+  tickets: {
+    src: `${sparePartsAssetPath}/order-ticket.png`,
+    alt: 'Streamlit ticket table showing a two-unit order request and staff handoff awaiting review',
+  },
+  evaluation: {
+    src: `${sparePartsAssetPath}/evaluation.png`,
+    alt: 'Streamlit evaluation tab showing 83 of 83 offline scenarios passed and a table of fixture results',
+  },
+  routing: {
+    src: `${sparePartsAssetPath}/routing-trace.png`,
+    alt: 'Expanded trace showing offline intent selection and successful catalog retrieval by part name',
+  },
 };
 
 export const projectCardImageOverrides: Record<
   string,
   { src: string; alt: string; width: number; height: number }
 > = {
+  'spareparts-ai': { ...sparePartsScreenshots.overview, width: 1440, height: 900 },
+  'ta-guide-ai': {
+    src: '/assets/projects/ta-guide-ai/n8n-workflow.png',
+    alt: 'TA-Guide AI n8n WhatsApp workflow',
+    width: 1863,
+    height: 1033,
+  },
   hoptima: {
     src: '/assets/projects/hoptima/home.png',
     alt: 'HOPTIMA home, AI-assisted search, and property detail application screens',
@@ -26,6 +58,20 @@ export const projectCardImageOverrides: Record<
     width: 1120,
     height: 700,
   },
+};
+
+export const sparePartsProject = {
+  slug: 'spareparts-ai',
+  title: 'SpareParts AI',
+  subtitle: 'Retrieval-Grounded Customer Support Assistant for Equipment Spare Parts',
+  type: 'Independent AI Engineering Project',
+  status: 'Functional portfolio prototype',
+  summary:
+    'An Indonesian-language assistant for spare parts, maintenance, and order requests, built with lexical retrieval, structured LLM routing, and offline evaluation.',
+  image: sparePartsScreenshots.overview.src,
+  alt: sparePartsScreenshots.overview.alt,
+  tags: ['Python', 'LLM Applications', 'BM25', 'Pydantic', 'Streamlit'],
+  repositoryUrl: 'https://github.com/AutoReXz/Demo-RAG',
 };
 
 const bikeRentalRepository = 'https://github.com/AutoReXz/Analisis-data-dengan-python';
@@ -57,13 +103,13 @@ export const projects = [
   {
     slug: 'ta-guide-ai',
     title: 'TA-Guide AI',
-    subtitle: 'WhatsApp-Integrated Retrieval-Augmented Generation Assistant',
+    subtitle: 'Document-Grounded Question Answering for Thesis Guides',
     type: 'Independent Personal Project',
     status: 'Functional Prototype',
     summary:
-      'A document-grounded assistant that retrieves relevant passages from a thesis guidance PDF and provides Indonesian answers with page references.',
-    image: '/assets/projects/ta-guide-ai/n8n-workflow.png',
-    alt: 'TA-Guide AI n8n WhatsApp workflow',
+      'A thesis-guide assistant that combines semantic and BM25 search over a supplied PDF and returns Indonesian answers with page references.',
+    image: projectCardImageOverrides['ta-guide-ai'].src,
+    alt: projectCardImageOverrides['ta-guide-ai'].alt,
     tags: ['Python', 'FastAPI', 'RAG', 'ChromaDB', 'n8n'],
   },
   {
@@ -73,7 +119,7 @@ export const projects = [
     type: 'Bangkit Academy Capstone Project',
     status: '2024 · Team of 7',
     summary:
-      'A property recommendation application for Yogyakarta that uses preferences and property attributes to surface relevant property options.',
+      'A Bangkit Academy capstone that recommends Yogyakarta properties based on location, budget, and housing preferences.',
     image: projectCardImageOverrides.hoptima.src,
     alt: projectCardImageOverrides.hoptima.alt,
     tags: ['Python', 'TensorFlow', 'Data preprocessing', 'Recommendation systems'],
@@ -82,20 +128,20 @@ export const projects = [
 
 export const skills = [
   {
-    title: 'Programming & Data',
-    items: ['Python', 'SQL', 'Data preprocessing', 'Data analysis'],
+    title: 'AI & Generative AI',
+    items: ['LLM Applications', 'Retrieval-Augmented Generation', 'Structured Outputs', 'BM25 Retrieval', 'Embeddings', 'Hybrid Retrieval', 'Conversational Context'],
   },
   {
-    title: 'AI & Machine Learning',
-    items: ['TensorFlow', 'Machine Learning', 'Retrieval-Augmented Generation', 'Embeddings', 'Hybrid retrieval', 'LangChain'],
+    title: 'Machine Learning & Data',
+    items: ['Machine Learning', 'TensorFlow', 'Data Preprocessing', 'Exploratory Data Analysis', 'Recommendation Systems', 'Model Evaluation', 'SQL'],
   },
   {
-    title: 'Backend & Integration',
-    items: ['FastAPI', 'REST APIs', 'Webhooks', 'n8n', 'WhatsApp Cloud API'],
+    title: 'Software Engineering & Integration',
+    items: ['Python', 'FastAPI', 'REST APIs', 'Pydantic', 'Streamlit', 'pytest', 'Webhooks', 'n8n'],
   },
   {
-    title: 'Tools & Infrastructure',
-    items: ['Git', 'GitHub', 'Docker', 'ChromaDB', 'Streamlit', 'Caddy', 'Cloudflare Tunnel'],
+    title: 'Development Tools & Infrastructure',
+    items: ['Git', 'GitHub', 'Docker', 'ChromaDB', 'Gemini API', 'Ollama'],
   },
 ];
 
@@ -105,18 +151,18 @@ export const experience = [
     organization: 'Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka',
     role: 'Machine Learning Cohort',
     detail:
-      'Completed machine learning training and worked on the HOPTIMA capstone project as part of a seven-member cross-functional team.',
+      'Completed the Machine Learning cohort and contributed to data preparation, model development, and evaluation for HOPTIMA, a seven-member capstone.',
   },
   {
     period: 'Training',
     organization: 'Yayasan Sagasitas Indonesia',
     role: 'AI Program Participant',
-    detail: 'Participated in AI-focused training and practical coursework.',
+    detail: 'Participated in AI training and completed practical coursework.',
   },
   {
     period: 'Aug 2022 – Jul 2026',
     organization: 'Universitas Pembangunan Nasional "Veteran" Yogyakarta',
     role: 'Bachelor’s Degree in Informatics',
-    detail: 'Undergraduate study in Informatics with interests in AI, data, software development, and system integration.',
+    detail: 'Graduated in 2026 with a bachelor’s degree in Informatics.',
   },
 ];

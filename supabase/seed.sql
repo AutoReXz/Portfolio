@@ -1,10 +1,10 @@
 insert into public.profiles
   (id, full_name, professional_title, location, email, linkedin_url, github_url, description, is_published)
 values
-  ('primary', 'Galang Rakha Ahnanta', 'Informatics Graduate', 'Yogyakarta, Indonesia',
+  ('primary', 'Galang Rakha Ahnanta', 'AI Engineer | Informatics Graduate', 'Yogyakarta, Indonesia',
    'galangrakha1@gmail.com', 'https://www.linkedin.com/in/galang-rakha',
    'https://github.com/AutoReXz',
-   'Informatics graduate portfolio of Galang Rakha Ahnanta, with work in AI, data, machine learning, and software integration.',
+   'Portfolio of Galang Rakha Ahnanta, an AI Engineer and Informatics graduate working on LLM applications, retrieval-grounded AI systems, machine learning, and Python development.',
    true)
 on conflict (id) do update set
   full_name = excluded.full_name,
@@ -19,16 +19,9 @@ on conflict (id) do update set
 insert into public.projects
   (slug, title, subtitle, project_type, status, summary, description, sort_order, is_published)
 values
-  ('ta-guide-ai', 'TA-Guide AI', 'WhatsApp-Integrated Retrieval-Augmented Generation Assistant',
-   'Independent Personal Project', 'Functional Prototype',
-   'A document-grounded assistant that retrieves relevant passages from a thesis guidance PDF and provides Indonesian answers with page references.',
-   'An assistant for thesis guidance that combines document retrieval, a FastAPI interface, and an n8n WhatsApp workflow. The supplied source describes this as a functional prototype.',
-   1, true),
-  ('hoptima', 'HOPTIMA', 'Machine Learning-Based Property Recommendation System',
-   'Bangkit Academy Capstone Project', '2024 · Team of 7',
-   'A property recommendation application for Yogyakarta that uses preferences and property attributes to surface relevant property options.',
-   'A seven-member cross-functional Bangkit Academy capstone project. The individual contribution included property data cleaning, feature preparation, exploratory analysis, recommendation-model development and evaluation, and coordination for application integration.',
-   2, true)
+  ('spareparts-ai', 'SpareParts AI', 'Retrieval-Grounded Customer Support Assistant for Equipment Spare Parts', 'Independent AI Engineering Project', 'Functional portfolio prototype', 'An Indonesian-language assistant for spare parts, maintenance, and order requests, built with lexical retrieval, structured LLM routing, and offline evaluation.', 'An independent portfolio prototype using synthetic data. It handles Indonesian spare parts and maintenance inquiries and records local requests for staff review.', 0, true),
+  ('ta-guide-ai', 'TA-Guide AI', 'Document-Grounded Question Answering for Thesis Guides', 'Independent Personal Project', 'Functional Prototype', 'A thesis-guide assistant that combines semantic and BM25 search over a supplied PDF and returns Indonesian answers with page references.', 'A user-supplied thesis guide is chunked and indexed locally with embeddings in ChromaDB. The app combines semantic and BM25 retrieval, generates answers with Gemini, and returns PDF page references through FastAPI and Streamlit. An optional n8n workflow connects the API to WhatsApp.', 1, true),
+  ('hoptima', 'HOPTIMA', 'Machine Learning-Based Property Recommendation System', 'Bangkit Academy Capstone Project', '2024 · Team of 7', 'A Bangkit Academy capstone that recommends Yogyakarta properties based on location, budget, and housing preferences.', 'A seven-member Bangkit Academy capstone across Machine Learning, Cloud Computing, and Mobile Development. Galang contributed to property data preparation, exploratory analysis, model development and evaluation, and application integration.', 2, true)
 on conflict (slug) do update set
   title = excluded.title,
   subtitle = excluded.subtitle,
@@ -41,6 +34,11 @@ on conflict (slug) do update set
 
 insert into public.project_images (id, project_slug, image_url, alt_text, is_cover, sort_order)
 values
+  ('spareparts-ai-chat-overview', 'spareparts-ai', '/assets/projects/spareparts-ai/chat-overview.png', 'Streamlit chat showing the HTR 855 hydraulic filter with its catalog code, demo price, and dated stock', true, 1),
+  ('spareparts-ai-contextual-conversation', 'spareparts-ai', '/assets/projects/spareparts-ai/contextual-conversation.png', 'Two-turn chat where a stock follow-up reuses the hydraulic filter from the previous question', false, 2),
+  ('spareparts-ai-order-ticket', 'spareparts-ai', '/assets/projects/spareparts-ai/order-ticket.png', 'Streamlit ticket table showing a two-unit order request and staff handoff awaiting review', false, 3),
+  ('spareparts-ai-evaluation', 'spareparts-ai', '/assets/projects/spareparts-ai/evaluation.png', 'Streamlit evaluation tab showing 83 of 83 offline scenarios passed and a table of fixture results', false, 4),
+  ('spareparts-ai-routing-trace', 'spareparts-ai', '/assets/projects/spareparts-ai/routing-trace.png', 'Expanded trace showing offline intent selection and successful catalog retrieval by part name', false, 5),
   ('ta-guide-ai-workflow', 'ta-guide-ai', '/assets/projects/ta-guide-ai/n8n-workflow.png',
    'TA-Guide AI n8n WhatsApp workflow', true, 1),
   ('ta-guide-ai-whatsapp', 'ta-guide-ai', '/assets/projects/ta-guide-ai/whatsapp-demo.jpeg',
@@ -56,6 +54,11 @@ on conflict (id) do update set
 
 insert into public.project_technologies (project_slug, technology, sort_order)
 values
+  ('spareparts-ai', 'Python', 1),
+  ('spareparts-ai', 'LLM Applications', 2),
+  ('spareparts-ai', 'BM25', 3),
+  ('spareparts-ai', 'Pydantic', 4),
+  ('spareparts-ai', 'Streamlit', 5),
   ('ta-guide-ai', 'Python', 1),
   ('ta-guide-ai', 'FastAPI', 2),
   ('ta-guide-ai', 'RAG', 3),
@@ -69,28 +72,34 @@ on conflict (project_slug, technology) do update set sort_order = excluded.sort_
 
 insert into public.skills (id, category, name, sort_order, is_published)
 values
-  ('skill-python', 'Programming & Data', 'Python', 1, true),
-  ('skill-sql', 'Programming & Data', 'SQL', 2, true),
-  ('skill-data-preprocessing', 'Programming & Data', 'Data preprocessing', 3, true),
-  ('skill-data-analysis', 'Programming & Data', 'Data analysis', 4, true),
-  ('skill-tensorflow', 'AI & Machine Learning', 'TensorFlow', 1, true),
-  ('skill-machine-learning', 'AI & Machine Learning', 'Machine Learning', 2, true),
-  ('skill-rag', 'AI & Machine Learning', 'Retrieval-Augmented Generation', 3, true),
-  ('skill-embeddings', 'AI & Machine Learning', 'Embeddings', 4, true),
-  ('skill-hybrid-retrieval', 'AI & Machine Learning', 'Hybrid retrieval', 5, true),
-  ('skill-langchain', 'AI & Machine Learning', 'LangChain', 6, true),
-  ('skill-fastapi', 'Backend & Integration', 'FastAPI', 1, true),
-  ('skill-rest-apis', 'Backend & Integration', 'REST APIs', 2, true),
-  ('skill-webhooks', 'Backend & Integration', 'Webhooks', 3, true),
-  ('skill-n8n', 'Backend & Integration', 'n8n', 4, true),
-  ('skill-whatsapp-cloud-api', 'Backend & Integration', 'WhatsApp Cloud API', 5, true),
-  ('skill-git', 'Tools & Infrastructure', 'Git', 1, true),
-  ('skill-github', 'Tools & Infrastructure', 'GitHub', 2, true),
-  ('skill-docker', 'Tools & Infrastructure', 'Docker', 3, true),
-  ('skill-chromadb', 'Tools & Infrastructure', 'ChromaDB', 4, true),
-  ('skill-streamlit', 'Tools & Infrastructure', 'Streamlit', 5, true),
-  ('skill-caddy', 'Tools & Infrastructure', 'Caddy', 6, true),
-  ('skill-cloudflare-tunnel', 'Tools & Infrastructure', 'Cloudflare Tunnel', 7, true)
+  ('skill-llm-applications', 'AI & Generative AI', 'LLM Applications', 1, true),
+  ('skill-rag', 'AI & Generative AI', 'Retrieval-Augmented Generation', 2, true),
+  ('skill-structured-outputs', 'AI & Generative AI', 'Structured Outputs', 3, true),
+  ('skill-bm25-retrieval', 'AI & Generative AI', 'BM25 Retrieval', 4, true),
+  ('skill-embeddings', 'AI & Generative AI', 'Embeddings', 5, true),
+  ('skill-hybrid-retrieval', 'AI & Generative AI', 'Hybrid Retrieval', 6, true),
+  ('skill-conversational-context', 'AI & Generative AI', 'Conversational Context', 7, true),
+  ('skill-machine-learning', 'Machine Learning & Data', 'Machine Learning', 8, true),
+  ('skill-tensorflow', 'Machine Learning & Data', 'TensorFlow', 9, true),
+  ('skill-data-preprocessing', 'Machine Learning & Data', 'Data Preprocessing', 10, true),
+  ('skill-data-analysis', 'Machine Learning & Data', 'Exploratory Data Analysis', 11, true),
+  ('skill-recommendation-systems', 'Machine Learning & Data', 'Recommendation Systems', 12, true),
+  ('skill-model-evaluation', 'Machine Learning & Data', 'Model Evaluation', 13, true),
+  ('skill-sql', 'Machine Learning & Data', 'SQL', 14, true),
+  ('skill-python', 'Software Engineering & Integration', 'Python', 15, true),
+  ('skill-fastapi', 'Software Engineering & Integration', 'FastAPI', 16, true),
+  ('skill-rest-apis', 'Software Engineering & Integration', 'REST APIs', 17, true),
+  ('skill-pydantic', 'Software Engineering & Integration', 'Pydantic', 18, true),
+  ('skill-streamlit', 'Software Engineering & Integration', 'Streamlit', 19, true),
+  ('skill-pytest', 'Software Engineering & Integration', 'pytest', 20, true),
+  ('skill-webhooks', 'Software Engineering & Integration', 'Webhooks', 21, true),
+  ('skill-n8n', 'Software Engineering & Integration', 'n8n', 22, true),
+  ('skill-git', 'Development Tools & Infrastructure', 'Git', 23, true),
+  ('skill-github', 'Development Tools & Infrastructure', 'GitHub', 24, true),
+  ('skill-docker', 'Development Tools & Infrastructure', 'Docker', 25, true),
+  ('skill-chromadb', 'Development Tools & Infrastructure', 'ChromaDB', 26, true),
+  ('skill-gemini-api', 'Development Tools & Infrastructure', 'Gemini API', 27, true),
+  ('skill-ollama', 'Development Tools & Infrastructure', 'Ollama', 28, true)
 on conflict (id) do update set
   category = excluded.category,
   name = excluded.name,
@@ -102,10 +111,10 @@ insert into public.experiences
 values
   ('bangkit-academy', '2024', 'Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka',
    'Machine Learning Cohort',
-   'Completed machine learning training and worked on the HOPTIMA capstone project as part of a seven-member cross-functional team.',
+   'Completed the Machine Learning cohort and contributed to data preparation, model development, and evaluation for HOPTIMA, a seven-member capstone.',
    1, true),
   ('sagasitas-training', 'Training', 'Yayasan Sagasitas Indonesia', 'AI Program Participant',
-   'Participated in AI-focused training and practical coursework.', 2, true)
+   'Participated in AI training and completed practical coursework.', 2, true)
 on conflict (id) do update set
   period = excluded.period,
   organization = excluded.organization,
@@ -120,7 +129,7 @@ values
   ('upn-informatics', 'Aug 2022 – Jul 2026',
    'Universitas Pembangunan Nasional "Veteran" Yogyakarta',
    'Bachelor’s Degree in Informatics',
-   'Undergraduate study in Informatics with interests in AI, data, software development, and system integration.',
+   'Graduated in 2026 with a bachelor’s degree in Informatics.',
    3, true)
 on conflict (id) do update set
   period = excluded.period,
